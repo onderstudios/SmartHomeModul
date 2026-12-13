@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=SmartHome System Module
+Name[tr]=SmartHome Sistem Modülü
+Comment=Remote PC power, sleep, lock, and Steam control companion for SmartHomeMobile
+Comment[tr]=SmartHomeMobile için uzaktan bilgisayar güç, uyku, kilit ve Steam kontrol modülü
+Exec=smarthome-modul
+Icon=${SNAP}/meta/gui/smarthome-modul.png
+Terminal=false
+Categories=Utility;Network;
+StartupNotify=true
+StartupWMClass=SmartHomeModul.Linux
