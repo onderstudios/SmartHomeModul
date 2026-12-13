@@ -1,0 +1,41 @@
+name: Publish Snap
+
+on:
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: 'Snap Store target channel (edge, beta, candidate, stable)'
+        required: true
+        default: 'edge'
+        type: choice
+        options:
+          - edge
+          - beta
+          - candidate
+          - stable
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build closed-source Snap package
+        uses: canonical/action-build@v1
+        id: build
+
+      - name: Upload built .snap artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: smarthome-modul-snap
+          path: ${{ steps.build.outputs.snap }}
+
+      - name: Publish to Snap Store
+        if: ${{ env.SNAPCRAFT_STORE_CREDENTIALS != '' }}
+        uses: canonical/action-publish@v1
+        env:
+          SNAPCRAFT_STORE_CREDENTIALS: ${{ secrets.SNAPCRAFT_STORE_CREDENTIALS }}
+        with:
+          snap: ${{ steps.build.outputs.snap }}
+          release: ${{ inputs.channel || 'edge' }}
