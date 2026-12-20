@@ -1,7 +1,7 @@
 name: smarthome-modul
 title: SmartHome System Module
 base: core24
-version: '1.0.39'
+version: '1.0.40'
 summary: Control your Linux PC remotely from SmartHomeMobile
 description: |
   SmartHome System Module runs quietly in the background on your Linux desktop
@@ -18,7 +18,7 @@ website: https://github.com/onderstudios/SmartHomeModul
 issues: https://github.com/onderstudios/SmartHomeModul/issues
 icon: snap/gui/smarthome-modul.png
 grade: stable
-confinement: classic
+confinement: strict
 
 platforms:
   amd64:
@@ -26,15 +26,21 @@ platforms:
 apps:
   smarthome-modul:
     command: opt/smarthome-modul/SmartHomeModul.Linux
+    extensions:
+      - gnome
+    plugs:
+      - network
+      - network-bind
+      - upower-observe
+      - screen-inhibit-control
+      - unity7
 
 parts:
   smarthome-modul:
     plugin: dump
-    source: https://github.com/onderstudios/SmartHomeModul/releases/download/v1.0.38/smarthome-modul-1.0.38-linux-x64.tar.gz
+    source: https://github.com/onderstudios/SmartHomeModul/releases/download/v1.0.40/smarthome-modul-1.0.40-linux-x64.tar.gz
     source-type: tar
-    source-checksum: sha256/99d46be080f6861248961b1a947bb2c0336a8eb82476b0274288728d7a0f3640
-    build-attributes:
-      - enable-patchelf
+    source-checksum: sha256/3da24013456a429921f3c07b983c3e2bc96d1c1614103c1ef400a9e77c57b31e
     organize:
       '*': opt/smarthome-modul/
     stage-packages:
