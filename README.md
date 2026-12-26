@@ -1,15 +1,65 @@
-# SmartHome System Module (Linux)
+# SmartHome Sistem Modülü (Linux) / SmartHome System Module
 
-**SmartHome System Module** runs quietly in the background on your Linux desktop and lets you monitor and control your computer from the **SmartHomeMobile** companion app over local Wi-Fi (port `5000`) or via the MQTT cloud relay.
+**SmartHome Sistem Modülü**, Linux bilgisayarınızın arka planında sessizce çalışır ve **SmartHomeMobile** uygulaması üzerinden bilgisayarınızı yerel Wi-Fi (`5000` portu) veya Bulut Köprüsü (MQTT) ile uzaktan izlemenizi ve kontrol etmenizi sağlar.
 
-![SmartHome System Module Screenshot](screenshot.png)
+> 📥 **En Güncel Sürümü İndir / Latest Release:** [GitHub Releases (Latest)](https://github.com/onderstudios/SmartHomeModul/releases/latest)
 
-## Features
-- Real-time LAN IP, MAC address, battery level, charging state, lock status, sleep status, and Steam status
-- Remote Soft Sleep / Wake, screen lock, shutdown, and restart
-- Quick Steam launcher (supports both native Steam and Flatpak Steam)
-- Dark theme UI with system tray integration and silent autostart
-- Compatible with both Wayland and X11 desktop sessions
+---
 
-## License & Redistribution
-This software is proprietary, closed-source software owned by **Önder Studios**. See [EULA.txt](EULA.txt) for terms and Flathub binary redistribution permission.
+## 🚀 Kurulum (Türkçe)
+
+### Seçenek 1 — Tüm Linux Dağıtımları İçin Tek Komutla Kurulum (Önerilen)
+CachyOS, Arch, Manjaro, Ubuntu, Linux Mint, Debian, Fedora, openSUSE ve tüm 64-bit (`x86_64`) Linux dağıtımlarında tek komutla kurulur (uygulama menüsü kısayolu dahildir, sandbox kısıtı olmadan **%100 tüm özellikler** çalışır):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/onderstudios/SmartHomeModul/main/install.sh | bash
+```
+
+Kurulum bitince uygulama menüsünden **SmartHome Sistem Modülü** yazarak başlatabilirsiniz. Güncellemek istediğinizde aynı komutu tekrar çalıştırmanız yeterlidir.
+
+### Seçenek 2 — Ubuntu / Debian / Linux Mint (`.deb` Paketi)
+1. [Son Sürüm (Releases)](https://github.com/onderstudios/SmartHomeModul/releases/latest) sayfasından `smarthome-modul_*_amd64.deb` dosyasını indirin.
+2. İndirdiğiniz dosyaya çift tıklayıp kurun (veya terminalden `sudo apt install ./smarthome-modul_*_amd64.deb`).
+
+### Kaldırma
+```bash
+curl -fsSL https://raw.githubusercontent.com/onderstudios/SmartHomeModul/main/uninstall.sh | bash
+```
+
+---
+
+## ✨ Özellikler
+- Gerçek zamanlı yerel IP, MAC adresi, pil seviyesi, şarj durumu, kilit durumu, uyku durumu ve Steam durumu
+- Uzaktan ekran kilitleme, **uzaktan kilit açma**, yumuşak uyku / uyanma, kapatma, yeniden başlatma ve Wake-on-LAN
+- **Ev Köprüsü (Home Relay):** SmartHomeMobile v2.1.0 ile ev dışından yerel ağdaki akıllı cihazlara güvenli erişim
+- Hızlı Steam başlatma (native Steam ve Flatpak Steam uyumlu)
+- PC açıldığında otomatik başlatma ve tek tıkla Oto-Oturum / Güvenlik Duvarı / WoL kurulumu
+- Hem **Wayland** hem **X11** masaüstü ortamlarıyla uyumlu (KDE Plasma, GNOME, XFCE vb.)
+
+---
+
+## 🌍 Installation (English)
+
+### Option 1 — One-Line Installer for All 64-bit Linux Distros (Recommended)
+Installs cleanly into your user directory with application menu integration and full unrestricted functionality (remote unlock, autologin, WoL, firewall, autostart):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/onderstudios/SmartHomeModul/main/install.sh | bash
+```
+
+### Option 2 — Ubuntu / Debian / Linux Mint (`.deb` Package)
+Download `smarthome-modul_*_amd64.deb` from [Latest Release](https://github.com/onderstudios/SmartHomeModul/releases/latest) and install via your software installer or:
+```bash
+sudo apt install ./smarthome-modul_*_amd64.deb
+```
+
+### Uninstall
+```bash
+curl -fsSL https://raw.githubusercontent.com/onderstudios/SmartHomeModul/main/uninstall.sh | bash
+```
+
+---
+
+## 📄 Lisans / License
+Bu yazılım **Önder Studios**'a ait kapalı kaynak (Proprietary) yazılımdır. Kullanım koşulları için [EULA.txt](EULA.txt) dosyasına bakın.  
+*This software is proprietary, closed-source software owned by **Önder Studios**. See [EULA.txt](EULA.txt) for license terms.*
