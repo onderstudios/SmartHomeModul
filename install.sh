@@ -112,8 +112,12 @@ cp -a "$TMP_DIR/extract/." "$INSTALL_DIR/"
 chmod 0755 "$INSTALL_DIR/SmartHomeModul.Linux"
 ln -sf "$INSTALL_DIR/SmartHomeModul.Linux" "$BIN_LINK"
 
-curl -fsSL "https://raw.githubusercontent.com/${REPO}/main/snap/gui/smarthome-modul.png" \
-  -o "${ICON_DIR}/${APP_ID}.png" 2>/dev/null || true
+if [[ -f "$INSTALL_DIR/smarthome-modul.png" ]]; then
+  cp "$INSTALL_DIR/smarthome-modul.png" "${ICON_DIR}/${APP_ID}.png"
+else
+  curl -fsSL "https://raw.githubusercontent.com/${REPO}/main/snap/gui/smarthome-modul.png" \
+    -o "${ICON_DIR}/${APP_ID}.png" 2>/dev/null || true
+fi
 
 msg "[4/4] Uygulama menüsü kısayolu oluşturuluyor..." \
     "[4/4] Creating application launcher entry..."

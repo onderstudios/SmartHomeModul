@@ -29,9 +29,10 @@ curl -fsSL https://raw.githubusercontent.com/onderstudios/SmartHomeModul/main/un
 ---
 
 ## ✨ Özellikler
+- **🔒 Uçtan Uca Şifreleme (AES-256-GCM + TLS 8883 + HMAC-SHA256):** Her PC'ye özel Eşleştirme Kodu (`XXXX-XXXX-...`) ile hem mobil veri (MQTT) hem yerel ağ (`5000` portu) trafiği tamamen şifreli, imzalı ve CSRF/tekrar saldırılarına karşı korumalıdır
 - Gerçek zamanlı yerel IP, MAC adresi, pil seviyesi, şarj durumu, kilit durumu, uyku durumu ve Steam durumu
-- Uzaktan ekran kilitleme, **uzaktan kilit açma**, yumuşak uyku / uyanma, kapatma, yeniden başlatma ve Wake-on-LAN
-- **Ev Köprüsü (Home Relay):** SmartHomeMobile v2.1.0 ile ev dışından yerel ağdaki akıllı cihazlara güvenli erişim
+- Uzaktan ekran kilitleme, **uzaktan kilit açma** (root-sahibi kilitli yardımcı ile güvenli), yumuşak uyku / uyanma, kapatma, yeniden başlatma ve Wake-on-LAN
+- **Ev Köprüsü (Home Relay):** SmartHomeMobile ile ev dışından yerel ağdaki akıllı cihazlara uçtan uca şifreli erişim
 - Hızlı Steam başlatma (native Steam ve Flatpak Steam uyumlu)
 - PC açıldığında otomatik başlatma ve tek tıkla Oto-Oturum / Güvenlik Duvarı / WoL kurulumu
 - Hem **Wayland** hem **X11** masaüstü ortamlarıyla uyumlu (KDE Plasma, GNOME, XFCE vb.)
